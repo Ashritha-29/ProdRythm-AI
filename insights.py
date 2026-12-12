@@ -16,11 +16,12 @@ QUESTIONS = [
 
 
 # ---------- Similar-complaint grouping (ML/NLP: TF-IDF + cosine similarity) ----------
-def group_similar(df: pd.DataFrame, threshold: float = 0.5) -> pd.DataFrame:
+def group_similar(df: pd.DataFrame, threshold: float = 0.65) -> pd.DataFrame:
+    from ml_models import embed
     df = df.reset_index(drop=True).copy()
     texts = (df["title"] + ". " + df["description"]).tolist()
-    tfidf = TfidfVectorizer(stop_words="english").fit_transform(texts)
-    sim = cosine_similarity(tfidf)
+    vectors = embed(texts)
+    sim = vectors @ vectors.T
     group = [-1] * len(df)
     gid = 0
     for i in range(len(df)):
@@ -33,8 +34,7 @@ def group_similar(df: pd.DataFrame, threshold: float = 0.5) -> pd.DataFrame:
     df["group_id"] = group
     return df
 
-
-def build_issue_groups(df: pd.DataFrame, threshold: float = 0.5) -> pd.DataFrame:
+def build_issue_groups(df: pd.DataFrame, threshold: float = 0.65) -> pd.DataFrame:
     if df.empty:
         return pd.DataFrame()
     g = group_similar(df, threshold)

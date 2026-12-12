@@ -28,7 +28,10 @@ T = [
     (6, "Support is slow to reply", "I have been waiting for reply from customer service for five days. The response time is terrible.", "Web Dashboard", "Complaint", (1, 2)),
     (3, "Helpful support agent", "The support agent solved my problem fast and was very friendly. Great customer service.", "Web Dashboard", "Praise", (5, 5)),
     (4, "Great product overall", "TaskFlow has made our team much more productive. Highly recommend it.", "Web Dashboard", "Praise", (5, 5)),
-    (2, "Question about team limits", "How many team members are allowed on the basic plan?", "Billing & Subscription", "Question", (3, 3)),
+    (5, "Question about team limits", "How many team members are allowed on the basic plan?", "Billing & Subscription", "Question", (3, 3)),
+    (4, "How to rename workspace", "How do I change the name of my workspace?", "Web Dashboard", "Question", (3, 3)),
+    (4, "Service availability", "Which countries is the service available in?", "Billing & Subscription", "Question", (3, 3)),
+    (3, "Looking for documentation", "Where can I read the developer documentation?", "Integrations", "Question", (3, 3)),
     (3, "Onboarding walkthrough was helpful", "The onboarding walkthrough was clear and helped me get started fast.", "Onboarding", "Praise", (4, 5)),
 ]
 SUFFIXES = ["", " Please fix this soon.", " Very disappointing.", " Our whole team is affected."]

@@ -7,9 +7,26 @@ from database import (add_feedback, add_task, get_all_feedback, get_tasks,
                       init_db, update_task)
 from insights import (QUESTIONS, actionable_groups, add_rice, answer_question,
                       build_issue_groups, complaints)
+import plotly.io as pio
+pio.templates.default = "plotly_white"
+px.defaults.color_discrete_sequence = ["#6C5CE7", "#00B894", "#FDCB6E", "#E17055", "#0984E3", "#A29BFE"]
 
 st.set_page_config(page_title="ProdRythm AI", page_icon="🎯", layout="wide")
 init_db()
+st.markdown("""
+<style>
+#MainMenu, footer {visibility: hidden;}
+.block-container {padding-top: 1.5rem; max-width: 1250px;}
+[data-testid="stSidebar"] {background: #1E1B3A;}
+[data-testid="stSidebar"] * {color: #FFFFFF !important;}
+[data-testid="stMetric"] {background:#F4F3FF; padding:14px 16px; border-radius:12px; border:1px solid #E4E1FF;}
+[data-testid="stToolbar"] {visibility: hidden;}
+h1, h2, h3 {color:#1E1B3A; font-weight:700;}
+[data-testid="stFormSubmitButton"] button, .stButton > button {
+    background:#6C5CE7; color:#FFFFFF; border:0; border-radius:8px; padding:0.5rem 1.2rem;}
+[data-testid="stFormSubmitButton"] button:hover, .stButton > button:hover {background:#5847D6; color:#FFFFFF;}
+</style>
+""", unsafe_allow_html=True)
 
 PRODUCTS = ["Mobile App", "Web Dashboard", "Reports", "Notifications",
             "Billing & Subscription", "Integrations", "Onboarding"]
@@ -66,9 +83,9 @@ def dashboard_page():
     pos, neg, neu = [(d["sentiment"] == s).sum() for s in ("Positive", "Negative", "Neutral")]
     k1, k2, k3, k4, k5 = st.columns(5)
     k1.metric("Total feedback", total)
-    k2.metric("Positive", pos, f"{pos / total:.0%}", delta_color="off")
-    k3.metric("Negative", neg, f"{neg / total:.0%}", delta_color="off")
-    k4.metric("Neutral", neu, f"{neu / total:.0%}", delta_color="off")
+    k2.metric("Positive", f"{pos} ({pos / total:.0%})")
+    k3.metric("Negative", f"{neg} ({neg / total:.0%})")
+    k4.metric("Neutral", f"{neu} ({neu / total:.0%})")
     k5.metric("Avg rating", f"{d['rating'].mean():.2f} / 5")
 
     a, b = st.columns(2)
@@ -169,17 +186,20 @@ def prioritisation_page():
     if df.empty:
         st.info("No feedback yet.")
         return
-    base = add_rice(actionable_groups(build_issue_groups(df)))
+
+    threshold = st.slider("Grouping strictness (semantic similarity)", 0.4, 0.9, 0.65, 0.05,
+                          help="Higher = only near-identical feedback is grouped together.")
+    base = add_rice(actionable_groups(build_issue_groups(df, threshold)))
     if base.empty:
         st.info("No actionable issues found.")
         return
 
     st.caption("RICE = (Reach × Impact × Confidence) ÷ Effort. Reach = number of similar reports "
-               "(grouped with TF-IDF similarity). Impact comes from priority levels. "
+               "(grouped by semantic similarity using sentence embeddings). Impact comes from priority levels. "
                "Edit **Effort** (1 = easy, 5 = hard); the ranking updates automatically.")
     edited = st.data_editor(
         base[["issue", "category", "reports", "high_priority", "impact", "effort"]],
-        hide_index=True, use_container_width=True, key="effort_editor",
+        hide_index=True, use_container_width=True, key=f"effort_editor_{threshold}",
         disabled=["issue", "category", "reports", "high_priority", "impact"],
         column_config={"effort": st.column_config.NumberColumn("Effort (1-5)", min_value=1, max_value=5, step=1)})
     base["effort"] = edited["effort"].values

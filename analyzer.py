@@ -3,6 +3,7 @@ from collections import Counter
 
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
+from ml_models import classify_category_ml
 
 _vader = SentimentIntensityAnalyzer()
 
@@ -89,7 +90,7 @@ def analyze_feedback(title: str, description: str, rating: int = 3) -> dict:
     """Run every analysis step and return results ready to store."""
     full_text = f"{title}. {description}"
     sentiment, score = analyze_sentiment(full_text)
-    category = classify_category(full_text)
+    category = classify_category_ml(full_text)
     return {
         "sentiment": sentiment,
         "sentiment_score": round(score, 3),

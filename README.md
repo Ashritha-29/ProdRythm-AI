@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 # ProdRythm-AI
+=======
+#  ProdRythm AI
+>>>>>>> 205571d (Add README, ML classifier, evaluation and screenshots)
 
 **Turning customer voices into smarter product decisions.**
 
@@ -7,6 +11,11 @@ decisions: it analyses feedback with NLP, groups similar complaints, ranks work 
 and tracks tasks on a simple roadmap board. Built by Ashritha as a product-management and
 AI/ML portfolio project. All data is **synthetic** (a fictional SaaS called "TaskFlow").
 
+<<<<<<< HEAD
+=======
+![Dashboard](docs/screenshots/dashboard.png)
+
+>>>>>>> 205571d (Add README, ML classifier, evaluation and screenshots)
 ## Problem
 Product teams receive feedback from many channels, but it is scattered and repetitive. It is hard to see
 what customers dislike, which problems repeat, and what to build next.
@@ -45,4 +54,8 @@ Streamlit UI -> analysis engine (`analyzer.py`, `ml_models.py`) -> SQLite (`data
 - [Product Requirements Document](docs/PRD.md): problem, personas, requirements, user stories,
   acceptance criteria, RICE model, KPIs, risks.
 
+<<<<<<< HEAD
 ## Run locally
+=======
+## Run locally
+>>>>>>> 205571d (Add README, ML classifier, evaluation and screenshots)
