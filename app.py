@@ -11,8 +11,8 @@ import plotly.io as pio
 pio.templates.default = "plotly_white"
 px.defaults.color_discrete_sequence = ["#6C5CE7", "#00B894", "#FDCB6E", "#E17055", "#0984E3", "#A29BFE"]
 
-st.set_page_config(page_title="ProdRythm AI", page_icon="🎯", layout="wide")
-init_db()
+st.set_page_config(page_title="ProdRythm AI", page_icon="🎯", layout="wide",
+                   initial_sidebar_state="expanded")
 st.markdown("""
 <style>
 #MainMenu, footer {visibility: hidden;}
@@ -20,7 +20,7 @@ st.markdown("""
 [data-testid="stSidebar"] {background: #1E1B3A;}
 [data-testid="stSidebar"] * {color: #FFFFFF !important;}
 [data-testid="stMetric"] {background:#F4F3FF; padding:14px 16px; border-radius:12px; border:1px solid #E4E1FF;}
-[data-testid="stToolbar"] {visibility: hidden;}
+
 h1, h2, h3 {color:#1E1B3A; font-weight:700;}
 [data-testid="stFormSubmitButton"] button, .stButton > button {
     background:#6C5CE7; color:#FFFFFF; border:0; border-radius:8px; padding:0.5rem 1.2rem;}
